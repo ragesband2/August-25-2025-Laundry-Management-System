@@ -1,0 +1,205 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .clickable {
+            cursor: pointer;
+            color: blue;
+            text-decoration: underline;
+        }
+        .summary {
+            background-color: #e6f7ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .basket {
+            background-color: #ffc107;
+        }
+        .closet {
+            background-color: #28a745;
+        }
+        .hanging {
+            background-color: #17a2b8;
+        }
+        .locked {
+            position: relative;
+        }
+        .locked::after {
+            content: "🔒";
+            position: absolute;
+            right: -25px;
+            top: 0;
+        }
+        .voice-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Laundry Management System</h1>
+        
+        <div class="table-container">
+            <table id="laundryTable">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                        <th>Details</th>
+                        <th>Voice Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Week 1 -->
+                    <tr>
+                        <td>Wednesday (Week 1)</td>
+                        <td><span class="status-indicator basket"></span>Basket outside closet</td>
+                        <td>Put green flags inside locked closet</td>
+                        <td>All dirty clothes in basket: Bed sheets, blankets, socks, t-shirts, shorts, jogging pants, pajamas, trousers, briefs, polos, tank tops, backpack, handkerchiefs, towels, pillowcases, bedside storage items</td>
+                        <td><button class="voice-btn" onclick="speak('Wednesday Week 1: Basket outside closet. Put all green flags inside locked closet.')">Speak</button></td>
+                    </tr>
+                    <tr>
+                        <td>Thursday (Week 1)</td>
+                        <td><span class="status-indicator closet locked"></span>Closet locked with green flags inside</td>
+                        <td>Maintain locked status</td>
+                        <td>Closet remains locked. No access to green flags.</td>
+                        <td><button class="voice-btn" onclick="speak('Thursday Week 1: Closet locked with green flags inside. Maintain security.')">Speak</button></td>
+                    </tr>
+                    <tr>
+                        <td>Friday (Week 1)</td>
+                        <td><span class="status-indicator closet locked"></span>Closet locked with green flags inside</td>
+                        <td>Maintain locked status</td>
+                        <td>Closet remains locked. Green flags secure inside.</td>
+                        <td><button class="voice-btn" onclick="speak('Friday Week 1: Closet still locked. Green flags remain secure inside.')">Speak</button></td>
+                    </tr>
+                    <tr>
+                        <td>Saturday (Week 1)</td>
+                        <td><span class="status-indicator basket"></span>Basket with dirty clothes outside</td>
+                        <td>Leave dirty clothes in basket</td>
+                        <td>All dirty clothes remain in basket. Closet stays locked.</td>
+                        <td><button class="voice-btn" onclick="speak('Saturday Week 1: Dirty clothes remain in basket. Closet stays locked.')">Speak</button></td>
+                    </tr>
+                    
+                    <!-- Week 2 -->
+                    <tr>
+                        <td>Saturday (Week 2)</td>
+                        <td><span class="status-indicator basket"></span>Basket with dirty clothes</td>
+                        <td>Take home all clothes</td>
+                        <td>All clothes from basket taken home for washing.</td>
+                        <td><button class="voice-btn" onclick="speak('Saturday Week 2: All clothes taken home from basket for washing.')">Speak</button></td>
+                    </tr>
+                    <tr>
+                        <td>Wednesday (Next Week)</td>
+                        <td><span class="status-indicator hanging"></span>Clothes hung to dry</td>
+                        <td>Hang dried clothes on hangers</td>
+                        <td>All washed clothes hung on hangers with clips.</td>
+                        <td><button class="voice-btn" onclick="speak('Next Wednesday: All washed clothes hung on hangers with clips to dry.')">Speak</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="summary">
+            <h2>Summary</h2>
+            <p>This laundry management system tracks the status of your clothes throughout the week, ensuring proper handling according to your specific requirements. Key features include:</p>
+            <ul>
+                <li>Tracking clothes from dirty basket to clean hanging items</li>
+                <li>Secure storage of "green flags" in locked closet</li>
+                <li>Proper timing for taking clothes home and hanging them</li>
+                <li>Voice output for each action for accessibility</li>
+            </ul>
+            <p><strong>Note:</strong> Always ensure the closet is locked when storing valuable items to prevent unauthorized access.</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        
+        function speak(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 1;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            synth.speak(utterance);
+        }
+        
+        // Add click functionality to table rows
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('#laundryTable tbody tr');
+            
+            rows.forEach(row => {
+                row.addEventListener('click', function() {
+                    const day = this.cells[0].textContent;
+                    const status = this.cells[1].textContent;
+                    const details = this.cells[2].textContent;
+                    
+                    const message = `${day}: ${status}. ${details}`;
+                    speak(message);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
